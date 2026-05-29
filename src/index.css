@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #c9a84c;
+  --gold-bright: #f0d080;
+  --deep-void: #04020a;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deep-void);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Custom scrollbar – hidden */
+::-webkit-scrollbar { display: none; }
+
+/* Grid lines shimmer */
+@keyframes gridShimmer {
+  0%, 100% { opacity: 0.08; }
+  50%       { opacity: 0.18; }
+}
+
+/* Label fade in */
+@keyframes fadeDrift {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.label-appear {
+  animation: fadeDrift 1.8s ease forwards;
+}
